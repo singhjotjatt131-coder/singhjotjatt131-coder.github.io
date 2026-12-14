@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jot Game Developer</title>
+<meta name="description" content="Jot Game Developer. Play and download games made by Jot.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#17124a;--panel:#241c66;--fg:#f4f2ff;--mute:#b9b2e8;--sun:#ffd23f;--pop:#ff5d8f;--sky:#3ee6e0;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Nunito,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding-left:16px;padding-right:16px}
+h1,h2,.logo{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(2.2rem,7vw,4rem);margin:0 0 16px}
+h2{font-size:1.7rem;margin:0 0 20px}
+p{margin:0 0 16px;max-width:60ch}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;flex-wrap:wrap}
+.logo{font-size:1.5rem;color:var(--sun)}
+nav a{color:var(--fg);text-decoration:none;font-weight:800;margin-right:16px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding:32px 0 56px}
+.hero>*{min-width:0}
+.btn{display:inline-block;background:var(--sun);color:var(--bg);font:800 1.05rem Nunito,system-ui,sans-serif;padding:14px 26px;border:0;border-radius:12px;box-shadow:0 5px 0 var(--pop);text-decoration:none;cursor:pointer}
+.arena{position:relative;height:320px;border:3px solid var(--sky);border-radius:24px;background:radial-gradient(var(--panel) 2px,transparent 2px) 0 0/26px 26px;overflow:hidden}
+.score{position:absolute;top:12px;left:16px;font-family:Bungee,sans-serif;color:var(--sky)}
+.hint{position:absolute;bottom:10px;left:16px;color:var(--mute);font-size:.9rem}
+#dot{position:absolute;left:45%;top:42%;width:58px;height:58px;border-radius:50%;border:0;background:var(--pop);box-shadow:0 0 0 8px #ff5d8f44;cursor:pointer;transition:left .18s,top .18s}
+section{padding:40px 0}
+.card{background:var(--panel);border-radius:20px;padding:28px}
+.tag{display:inline-block;border:2px solid var(--sky);color:var(--sky);border-radius:99px;padding:2px 12px;font-weight:800;font-size:.85rem;margin-bottom:12px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.shot{aspect-ratio:9/14;border:2px dashed var(--mute);border-radius:16px;display:grid;place-items:center;color:var(--mute);text-align:center;padding:8px}
+footer{padding:32px 0;color:var(--mute);border-top:2px solid var(--panel)}
+#msg{color:var(--sky);font-weight:800;margin-top:14px;min-height:1.6em}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><span class="logo">JOT</span><div><a href="#game">Game</a><a href="#shots">Screenshots</a><a href="#about">About</a></div></nav>
+<header class="hero">
+<div>
+<h1>Small dot. Big fun.</h1>
+<p>Hi, I'm Jot, an indie game developer. I make games you can pick up and play in seconds.</p>
+<a class="btn" href="#game">Get the game</a>
+</div>
+<div class="arena">
+<span class="score">SCORE <span id="score">0</span></span>
+<button id="dot" aria-label="Catch the dot"></button>
+<span class="hint">Tap the dot to score</span>
+</div>
+</header>
+<section id="game"><div class="card">
+<span class="tag">Android</span>
+<h2>Your Game Name</h2>
+<p>Write one or two lines about your game here: what the player does and why it is fun.</p>
+<button class="btn" id="dl">Download APK</button>
+<div id="msg" role="status"></div>
+</div></section>
+<section id="shots"><h2>Screenshots</h2><div class="shots">
+<div class="shot">Screenshot 1</div><div class="shot">Screenshot 2</div><div class="shot">Screenshot 3</div>
+</div></section>
+<section id="about"><h2>About Jot</h2>
+<p>I'm an independent developer building games on my own. Try the game and tell me what you think.</p>
+</section>
+<footer>© 2026 Jot Game Developer</footer>
+</div>
+<script>
+// Put your APK download link between the quotes
+const APK_LINK = "";
+const dot = document.getElementById('dot'), score = document.getElementById('score');
+let n = 0;
+dot.onclick = () => {
+  score.textContent = ++n;
+  dot.style.left = 5 + Math.random() * 72 + '%';
+  dot.style.top = 18 + Math.random() * 52 + '%';
+};
+document.getElementById('dl').onclick = () => {
+  if (APK_LINK) location.href = APK_LINK;
+  else document.getElementById('msg').textContent = 'Download coming soon!';
+};
+</script>
+</body>
+</html>
